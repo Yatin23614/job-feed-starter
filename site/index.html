@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Entry-level and internship jobs for freshers, filterable by city.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Fresher Jobs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <h1>Fresher Jobs <span class="sub">open to 0–1 yrs experience</span></h1>
+      <form class="controls" role="search">
+        <label class="sr-only" for="q">Search by role or company</label>
+        <input id="q" type="search" placeholder="Search role or company" autocomplete="off" enterkeyhint="search">
+        <label class="sr-only" for="city">City</label>
+        <select id="city"><option value="">All cities</option></select>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="meta">
+      <p id="count" aria-live="polite">Loading jobs…</p>
+      <button id="clear" type="button" class="link" hidden>Clear filters</button>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="notice" hidden>No fresher jobs match. Try another city or a shorter search.</p>
+    <p id="error" class="notice error" role="alert" hidden>Couldn't load jobs. Please refresh the page.</p>
+  </main>
+</body>
+</html>
