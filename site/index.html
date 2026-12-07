@@ -3,32 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Entry-level and internship jobs for freshers, filterable by city.">
-  <meta name="theme-color" content="#0f766e">
-  <title>Fresher Jobs</title>
+  <meta name="description" content="Jobs and internships that accept 0–1 years of experience, by city.">
+  <meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
+  <title>Fresher jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="bar">
-    <div class="wrap">
-      <h1>Fresher Jobs <span class="sub">open to 0–1 yrs experience</span></h1>
-      <form class="controls" role="search">
-        <label class="sr-only" for="q">Search by role or company</label>
-        <input id="q" type="search" placeholder="Search role or company" autocomplete="off" enterkeyhint="search">
-        <label class="sr-only" for="city">City</label>
-        <select id="city"><option value="">All cities</option></select>
-      </form>
-    </div>
+  <header class="page">
+    <h1 class="sr-only">Fresher jobs</h1>
+    <form class="ask" role="search">
+      <span class="ask-line">Fresher jobs in</span>
+      <span class="ask-line city-line">
+        <select id="city" aria-label="City"><option value="">all cities</option></select>
+      </span>
+      <span class="ask-line">
+        matching <input id="q" type="search" aria-label="Role or company" placeholder="any role" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      </span>
+    </form>
+    <p class="summary"><span id="count" aria-live="polite">Loading openings…</span> <button id="clear" type="button" class="reset" hidden>Show everything</button></p>
   </header>
-  <main class="wrap">
-    <div class="meta">
-      <p id="count" aria-live="polite">Loading jobs…</p>
-      <button id="clear" type="button" class="link" hidden>Clear filters</button>
+  <main class="page">
+    <ol id="list" class="ruled"></ol>
+    <div id="empty" class="note" hidden>
+      <p id="empty-text"></p>
+      <button id="empty-reset" type="button" class="reset">Show all fresher jobs</button>
     </div>
-    <ul id="list" class="list"></ul>
-    <p id="empty" class="notice" hidden>No fresher jobs match. Try another city or a shorter search.</p>
-    <p id="error" class="notice error" role="alert" hidden>Couldn't load jobs. Please refresh the page.</p>
+    <p id="error" class="note" role="alert" hidden>The job list didn't load. Check your connection, then reload the page.</p>
   </main>
 </body>
 </html>
